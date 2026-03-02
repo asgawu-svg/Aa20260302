@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>個人履歷｜你的名字</title>
+  <style>
+    /* ====== Design Tokens ====== */
+    :root{
+      --bg: #0b0c10;
+      --card: rgba(255,255,255,.06);
+      --card2: rgba(255,255,255,.08);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.70);
+      --line: rgba(255,255,255,.14);
+      --accent: #7dd3fc;
+      --accent2:#a78bfa;
+      --shadow: 0 14px 40px rgba(0,0,0,.35);
+      --radius: 18px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC",
+              "Microsoft JhengHei", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      --a4: 210mm;
+    }
+
+    /* Light mode */
+    html[data-theme="light"]{
+      --bg: #f6f7fb;
+      --card: rgba(0,0,0,.04);
+      --card2: rgba(0,0,0,.06);
+      --text: rgba(0,0,0,.88);
+      --muted: rgba(0,0,0,.62);
+      --line: rgba(0,0,0,.10);
+      --accent: #0284c7;
+      --accent2:#7c3aed;
+      --shadow: 0 14px 40px rgba(0,0,0,.08);
+    }
+
+    /* ====== Base ====== */
+    *{ box-sizing: border-box; }
+    html,body{ height: 100%; }
+    body{
+      margin:0;
+      font-family: var(--sans);
+      color: var(--text);
+      background:
+        radial-gradient(1200px 700px at 10% -10%, rgba(125,211,252,.20), transparent 60%),
+        radial-gradient(900px 600px at 110% 10%, rgba(167,139,250,.18), transparent 55%),
+        radial-gradient(900px 600px at 40% 120%, rgba(34,211,238,.12), transparent 55%),
+        var(--bg);
+      line-height: 1.55;
+    }
+    a{ color: inherit; text-decoration: none; }
+    a:hover{ text-decoration: underline; }
+    .container{
+      max-width: 1080px;
+      margin: 24px auto;
+      padding: 0 16px 36px;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 16px;
+    }
+
+    /* ====== Top Bar ====== */
+    .topbar{
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(to bottom, rgba(0,0,0,.35), transparent);
+      padding: 14px 16px;
+    }
+    html[data-theme="light"] .topbar{
+      background: linear-gradient(to bottom, rgba(246,247,251,.82), rgba(246,247,251,.25));
+    }
+    .topbar-inner{
+      max-width: 1080px;
+      margin: 0 auto;
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap: 10px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+    }
+    html[data-theme="light"] .badge{ background: rgba(255,255,255,.7); }
+    .badge .dot{
+      width: 10px; height: 10px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 0 4px rgba(125,211,252,.12);
+    }
+    .actions{ display:flex; gap: 8px; flex-wrap: wrap; justify-content:flex-end;}
+    .btn{
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      display:inline-flex;
+      gap: 8px;
+      align-items:center;
+      font-weight: 600;
+      transition: transform .05s ease, background .2s ease;
+      user-select: none;
+    }
+    html[data-theme="light"] .btn{ background: rgba(255,255,255,.7); }
+    .btn:hover{ background: rgba(255,255,255,.08); }
+    .btn:active{ transform: translateY(1px); }
+    .btn small{ font-weight: 600; color: var(--muted); }
+
+    /* ====== Cards ====== */
+    .card{
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, var(--card), rgba(255,255,255,.02));
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .card .hd{
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(90deg, rgba(125,211,252,.12), rgba(167,139,250,.08));
+    }
+    .card .hd h2{
+      margin:0;
+      font-size: 14px;
+      letter-spacing: .3px;
+      text-transform: uppercase;
+      opacity: .95;
+    }
+    .card .bd{ padding: 14px 16px 16px; }
+
+    /* ====== Sidebar ====== */
+    .profile{
+      display:flex;
+      gap: 12px;
+      align-items:center;
+    }
+    .avatar{
+      width: 54px; height: 54px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color: #061017;
+      font-weight: 900;
+      letter-spacing: .6px;
+      box-shadow: 0 10px 22px rgba(0,0,0,.22);
+      flex: 0 0 auto;
+    }
+    html[data-theme="light"] .avatar{ color: #fff; }
+    .name{
+      font-size: 20px;
+      margin: 0;
+      line-height: 1.15;
+    }
+    .title{
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .meta{
+      margin-top: 12px;
+      display:grid;
+      gap: 8px;
+    }
+    .pill{
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 10px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      padding: 10px 12px;
+      border-radius: 14px;
+    }
+    .pill b{ font-size: 12px; }
+    .pill span{
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      overflow:hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 190px;
+      text-align:right;
+    }
+    .tagwrap{ display:flex; flex-wrap: wrap; gap: 8px; }
+    .tag{
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .toc a{
+      display:block;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      color: var(--muted);
+      margin: 6px 0;
+    }
+    .toc a:hover{
+      border-color: var(--line);
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    /* ====== Main ====== */
+    .hero{
+      padding: 16px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(135deg, rgba(125,211,252,.10), rgba(167,139,250,.06));
+    }
+    .hero h1{ margin:0 0 6px; font-size: 22px; }
+    .hero p{ margin: 0; color: var(--muted); }
+    .section{
+      padding: 14px 16px 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .section:last-child{ border-bottom: 0; }
+    .section h3{
+      margin: 0 0 10px;
+      font-size: 14px;
+      letter-spacing: .2px;
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .hint{
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .items{ display:grid; gap: 10px; }
+    .item{
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      border-radius: 16px;
+      padding: 12px 12px;
+    }
+    .item .top{
+      display:flex;
+      align-items:flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .item h4{ margin:0; font-size: 14px; }
+    .item .when{
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      margin-top: 1px;
+    }
+    .item .sub{
+      margin: 4px 0 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .bullets{
+      margin: 0;
+      padding-left: 18px;
+      color: var(--text);
+    }
+    .bullets li{ margin: 6px 0; }
+    .kpi{
+      display:flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .kpi span{
+      font-size: 12px;
+      color: var(--muted);
+      border: 1px dashed var(--line);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-family: var(--mono);
+    }
+
+    /* ====== Editable styling ====== */
+    [contenteditable="true"]{
+      outline: none;
+      border-radius: 8px;
+      transition: background .2s ease, box-shadow .2s ease;
+    }
+    [contenteditable="true"]:focus{
+      background: rgba(125,211,252,.10);
+      box-shadow: 0 0 0 3px rgba(125,211,252,.14);
+    }
+
+    /* ====== Responsive ====== */
+    @media (max-width: 960px){
+      .container{ grid-template-columns: 1fr; }
+      .topbar-inner{ padding: 0 2px; }
+    }
+
+    /* ====== Print (A4) ====== */
+    @media print{
+      .topbar{ display:none !important; }
+      body{ background: #fff !important; }
+      html[data-theme="light"], html[data-theme="dark"]{
+        --bg:#fff; --text:#111; --muted:#444;
+        --card:#fff; --card2:#fff; --line:#ddd; --shadow:none;
+      }
+      .container{
+        max-width: var(--a4);
+        margin: 0 auto;
+        padding: 0;
+        gap: 10mm;
+      }
+      .card{ box-shadow:none; }
+      a{ text-decoration: none; }
+      .hint{ display:none; }
+      [contenteditable="true"]:focus{ box-shadow:none; background: transparent; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ====== Sticky top controls ====== -->
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="badge" title="可直接點文字修改；列印可存成 PDF">
+        <span class="dot"></span>
+        <div>
+          <div style="font-weight:800; letter-spacing:.2px">履歷（單一檔案）</div>
+          <div style="font-size:12px; color:var(--muted); font-family:var(--mono)">
+            HTML + CSS + JS in one file
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="btnTheme" type="button" title="切換深色/淺色">
+          🌓 <span>主題</span> <small id="themeLabel">Dark</small>
+        </button>
+        <button class="btn" id="btnEdit" type="button" title="切換可編輯狀態">
+          ✍️ <span>編輯</span> <small id="editLabel">On</small>
+        </button>
+        <button class="btn" id="btnPrint" type="button" title="列印或存成 PDF">
+          🖨️ <span>列印 / PDF</span>
+        </button>
+        <button class="btn" id="btnExport" type="button" title="把目前內容存成 JSON（方便備份）">
+          💾 <span>備份</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- ====== Sidebar ====== -->
+    <aside class="card">
+      <div class="hd">
+        <h2>Profile</h2>
+        <span class="hint">點文字可改</span>
+      </div>
+      <div class="bd">
+        <div class="profile">
+          <div class="avatar" id="avatar">你</div>
+          <div style="min-width:0">
+            <h3 class="name" contenteditable="true" data-key="name">你的名字</h3>
+            <p class="title" contenteditable="true" data-key="headline">亞洲大學｜系所 / 年級｜想應徵的方向（例：UI/UX、平面、室內…）</p>
+          </div>
+        </div>
+
+        <div class="meta">
+          <div class="pill">
+            <b>📍 地點</b>
+            <span contenteditable="true" data-key="location">台中 / 可遠端</span>
+          </div>
+          <div class="pill">
+            <b>✉️ Email</b>
+            <span contenteditable="true" data-key="email">you@example.com</span>
+          </div>
+          <div class="pill">
+            <b>📱 Phone</b>
+            <span contenteditable="true" data-key="phone">09xx-xxx-xxx</span>
+          </div>
+          <div class="pill">
+            <b>🔗 Portfolio</b>
+            <span contenteditable="true" data-key="portfolio">https://你的作品集連結</span>
+          </div>
+          <div class="pill">
+            <b>🧷 LinkedIn / IG</b>
+            <span contenteditable="true" data-key="social">https://你的社群連結</span>
+          </div>
+        </div>
+
+        <div style="margin-top:14px; padding-top:14px; border-top:1px solid var(--line);">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+            <h4 style="margin:0; font-size:13px; letter-spacing:.2px;">Skills</h4>
+            <span class="hint">可新增/刪除</span>
+          </div>
+          <div class="tagwrap" id="skills">
+            <span class="tag" contenteditable="true" data-key="skill">Photoshop</span>
+            <span class="tag" contenteditable="true" data-key="skill">Illustrator</span>
+            <span class="tag" contenteditable="true" data-key="skill">Figma</span>
+            <span class="tag" contenteditable="true" data-key="skill">3D（SketchUp / Blender）</span>
+            <span class="tag" contenteditable="true" data-key="skill">簡報設計</span>
+            <span class="tag" contenteditable="true" data-key="skill">HTML/CSS（加分）</span>
+          </div>
+          <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn" type="button" id="addSkill">＋ 新增技能</button>
+            <button class="btn" type="button" id="removeSkill">－ 刪除最後</button>
+          </div>
+        </div>
+
+        <div style="margin-top:14px; padding-top:14px; border-top:1px solid var(--line);">
+          <h4 style="margin:0 0 8px; font-size:13px; letter-spacing:.2px;">目錄</h4>
+          <nav class="toc" id="toc"></nav>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ====== Main ====== -->
+    <main class="card" id="mainCard">
+      <div class="hero">
+        <h1 contenteditable="true" data-key="summaryTitle">關於我</h1>
+        <p contenteditable="true" data-key="summary">
+          用 3–5 句話快速說明：你擅長什麼、做過哪些類型的專案、想找什麼角色、你的亮點（例如：能把設計落地、擅長整理資訊、重視永續等）。
+        </p>
+      </div>
+
+      <section class="section" data-section>
+        <h3 id="sec-edu">🎓 學歷 <span class="hint">以時間倒序</span></h3>
+        <div class="items" data-key="education">
+          <div class="item">
+            <div class="top">
+              <h4 contenteditable="true">亞洲大學（Asia University）｜你的系所</h4>
+              <div class="when" contenteditable="true">2024 – 2028（例）</div>
+            </div>
+            <div class="sub" contenteditable="true">相關課程：設計思考、版面與視覺傳達、3D 空間、品牌識別…</div>
+            <ul class="bullets">
+              <li contenteditable="true">成就/亮點：系展、競賽、專題、獎學金（若有）</li>
+              <li contenteditable="true">專長方向：品牌、UI、室內、產品、影像…（依你實際）</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" data-section>
+        <h3 id="sec-exp">💼 經歷 <span class="hint">社團/打工/實習都可以</span></h3>
+        <div class="items" data-key="experience">
+          <div class="item">
+            <div class="top">
+              <h4 contenteditable="true">職稱 / 角色｜單位或公司</h4>
+              <div class="when" contenteditable="true">2025.07 – 2025.12</div>
+            </div>
+            <div class="sub" contenteditable="true">一句話說明你做什麼、服務對象、專案背景</div>
+            <ul class="bullets">
+              <li contenteditable="true">具體成果：做了哪些輸出（海報、UI、空間提案、簡報…）</li>
+              <li contenteditable="true">方法/工具：Figma、AI、PS、SketchUp、Notion…</li>
+              <li contenteditable="true">量化（加分）：提升效率/點擊/報名/曝光/完成時間…（有就寫）</li>
+            </ul>
+            <div class="kpi">
+              <span contenteditable="true">Deliverables: 12</span>
+              <span contenteditable="true">Tools: Figma / AI</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" data-section>
+        <h3 id="sec-proj">🧩 專案 <span class="hint">放 2–4 個最強的</span></h3>
+        <div class="items" data-key="projects">
+          <div class="item">
+            <div class="top">
+              <h4 contenteditable="true">專案名稱｜一句話定位（例：設計系四系院徽識別）</h4>
+              <div class="when" contenteditable="true">2025</div>
+            </div>
+            <div class="sub" contenteditable="true">背景：為亞洲大學設計學院四系建立一致又可區分的視覺系統（例）</div>
+            <ul class="bullets">
+              <li contenteditable="true">你負責：概念發想、風格規範、圖像簡化、色彩系統、海報排版</li>
+              <li contenteditable="true">難點：如何兼顧「四系差異」與「同一套語言」</li>
+              <li contenteditable="true">成果：院徽 + 四系系徽 + 海報 + 簡報模板</li>
+            </ul>
+            <div class="kpi">
+              <span contenteditable="true">Link: https://作品連結</span>
+              <span contenteditable="true">Role: Visual / Branding</span>
+              <span contenteditable="true">Duration: 3 weeks</span>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="top">
+              <h4 contenteditable="true">專案名稱｜（例：男宿舍改造提案｜固定衛浴核心）</h4>
+              <div class="when" contenteditable="true">2025</div>
+            </div>
+            <div class="sub" contenteditable="true">用設計語言（例如流線未來感）提升空間機能與居住體驗</div>
+            <ul class="bullets">
+              <li contenteditable="true">輸出：平面配置、立面、透視、家具模組（衣櫃/桌/沙發…）</li>
+              <li contenteditable="true">你學到：從限制（不可動衛浴）推導系統化方案</li>
+            </ul>
+            <div class="kpi">
+              <span contenteditable="true">Tools: SketchUp / PS</span>
+              <span contenteditable="true">Output: Plans + Renders</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" data-section>
+        <h3 id="sec-awd">🏆 競賽 / 證照 <span class="hint">沒有也可刪</span></h3>
+        <div class="items" data-key="awards">
+          <div class="item">
+            <div class="top">
+              <h4 contenteditable="true">獎項或證照名稱｜主辦單位</h4>
+              <div class="when" contenteditable="true">2025</div>
+            </div>
+            <div class="sub" contenteditable="true">補充：名次 / 分數 / 內容簡述</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" data-section>
+        <h3 id="sec-lang">🌏 語言 <span class="hint">用 CEFR/程度描述</span></h3>
+        <div class="items" data-key="languages">
+          <div class="item">
+            <div class="top">
+              <h4 contenteditable="true">中文</h4>
+              <div class="when" contenteditable="true">母語</div>
+            </div>
+            <div class="sub" contenteditable="true">能清楚做簡報、撰寫提案與報告</div>
+          </div>
+          <div class="item">
+            <div class="top">
+              <h4 contenteditable="true">英文</h4>
+              <div class="when" contenteditable="true">TOEIC / CEFR（若有）</div>
+            </div>
+            <div class="sub" contenteditable="true">能閱讀設計文件、基本溝通、撰寫簡短郵件</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" data-section>
+        <h3 id="sec-more">➕ 其他（可選） <span class="hint">例如志工 / 永續 / 興趣</span></h3>
+        <div class="items" data-key="others">
+          <div class="item">
+            <div class="top">
+              <h4 contenteditable="true">永續實踐｜自帶杯減塑</h4>
+              <div class="when" contenteditable="true">2025</div>
+            </div>
+            <div class="sub" contenteditable="true">把日常行動轉成可被設計溝通的故事（例：資訊視覺化 / 社群貼文 / 小展覽）</div>
+            <ul class="bullets">
+              <li contenteditable="true">反思：行為改變如何形成習慣，並轉為設計提案的洞察</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <div style="padding: 14px 16px; color: var(--muted); font-size: 12px;">
+        <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+          <span>最後更新：<span id="lastUpdated" style="font-family:var(--mono)"></span></span>
+          <span style="font-family:var(--mono)">Tip: 列印 → 選擇「另存為 PDF」即可投遞</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // ====== Helpers ======
+    const $ = (sel, el=document) => el.querySelector(sel);
+    const $$ = (sel, el=document) => Array.from(el.querySelectorAll(sel));
+
+    // ====== Theme ======
+    const THEME_KEY = "resume_theme";
+    const EDIT_KEY  = "resume_editable";
+    const themeLabel = $("#themeLabel");
+    const editLabel = $("#editLabel");
+
+    function setTheme(theme){
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem(THEME_KEY, theme);
+      themeLabel.textContent = theme === "light" ? "Light" : "Dark";
+    }
+    function toggleTheme(){
+      const cur = document.documentElement.getAttribute("data-theme") || "dark";
+      setTheme(cur === "dark" ? "light" : "dark");
+    }
+
+    // ====== Editable Toggle ======
+    function setEditable(on){
+      $$("[contenteditable]").forEach(el => el.setAttribute("contenteditable", on ? "true" : "false"));
+      localStorage.setItem(EDIT_KEY, on ? "1" : "0");
+      editLabel.textContent = on ? "On" : "Off";
+      $("#btnEdit").setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    function toggleEditable(){
+      const cur = localStorage.getItem(EDIT_KEY);
+      setEditable(cur !== "1"); // if currently on => turn off; else on
+    }
+
+    // ====== Table of contents ======
+    function buildTOC(){
+      const toc = $("#toc");
+      toc.innerHTML = "";
+      const sections = $$("[data-section] h3[id]");
+      sections.forEach(h3 => {
+        const a = document.createElement("a");
+        a.href = "#" + h3.id;
+        a.textContent = h3.textContent.replace(/\s+.+$/, ""); // keep emoji + title
+        toc.appendChild(a);
+      });
+    }
+
+    // ====== Skills add/remove ======
+    $("#addSkill").addEventListener("click", () => {
+      const wrap = $("#skills");
+      const span = document.createElement("span");
+      span.className = "tag";
+      span.setAttribute("contenteditable", "true");
+      span.dataset.key = "skill";
+      span.textContent = "新增技能";
+      wrap.appendChild(span);
+      span.focus();
+      setLastUpdated();
+    });
+    $("#removeSkill").addEventListener("click", () => {
+      const wrap = $("#skills");
+      const tags = $$(".tag", wrap);
+      if(tags.length > 0) tags[tags.length - 1].remove();
+      setLastUpdated();
+    });
+
+    // ====== Export backup (simple JSON) ======
+    function snapshot(){
+      const data = {};
+      $$("[data-key]").forEach(el => {
+        const key = el.dataset.key;
+        if(!data[key]) data[key] = [];
+        data[key].push(el.innerText.trim());
+      });
+      data.__meta = {
+        updatedAt: new Date().toISOString(),
+        theme: document.documentElement.getAttribute("data-theme") || "dark",
+      };
+      return data;
+    }
+
+    $("#btnExport").addEventListener("click", async () => {
+      const data = snapshot();
+      const blob = new Blob([JSON.stringify(data, null, 2)], {type:"application/json"});
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "resume-backup.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      setLastUpdated();
+    });
+
+    // ====== Print ======
+    $("#btnPrint").addEventListener("click", () => window.print());
+
+    // ====== Buttons ======
+    $("#btnTheme").addEventListener("click", toggleTheme);
+    $("#btnEdit").addEventListener("click", toggleEditable);
+
+    // ====== Last updated ======
+    function setLastUpdated(){
+      $("#lastUpdated").textContent = new Date().toLocaleString("zh-TW", { hour12:false });
+    }
+
+    // Update avatar initial based on name
+    function refreshAvatar(){
+      const name = ($$('[data-key="name"]')[0]?.innerText || "你").trim();
+      const ch = name.slice(0,1) || "你";
+      $("#avatar").textContent = ch;
+    }
+
+    // Debounced updates
+    let t;
+    document.addEventListener("input", (e) => {
+      if(e.target && e.target.matches("[contenteditable='true']")){
+        clearTimeout(t);
+        t = setTimeout(() => {
+          setLastUpdated();
+          refreshAvatar();
+          buildTOC();
+        }, 150);
+      }
+    });
+
+    // ====== Init ======
+    (function init(){
+      const savedTheme = localStorage.getItem(THEME_KEY) || "dark";
+      setTheme(savedTheme);
+
+      // default editable ON
+      const savedEdit = localStorage.getItem(EDIT_KEY);
+      setEditable(savedEdit === null ? true : savedEdit === "1");
+
+      buildTOC();
+      setLastUpdated();
+      refreshAvatar();
+    })();
+  </script>
+</body>
+</html>
